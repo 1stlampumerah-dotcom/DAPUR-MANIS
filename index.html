@@ -195,7 +195,7 @@ function gambar(jenis, w, label){
 function linkWA(pesan){
  // Selama nomor belum diisi, WhatsApp akan meminta Anda memilih kontak.
  const nomor = /^62\d{8,13}$/.test(NOMOR_WA) ? NOMOR_WA : "";
- return "https://wa.me/" +6289601306721 + "?text=" + encodeURIComponent(pesan);
+ return "https://wa.me/" + nomor + "?text=" + encodeURIComponent(pesan);
 }
 function pasangWA(a){
  a.href = linkWA(a.dataset.pesan);
