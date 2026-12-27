@@ -103,7 +103,7 @@ font:inherit;
 cursor:pointer;
 }
 
-a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
+a:focus-visible,button:focus-visible,input:focus-visible{
 outline:3px solid var(--karamel);
 outline-offset:3px;
 }
@@ -157,7 +157,7 @@ gap:12px;
 }
 
 .plate{
-background:#fff;
+background:var(--krim);
 border-radius:50%;
 aspect-ratio:1;
 max-width:400px;
@@ -165,17 +165,9 @@ width:100%;
 margin:auto;
 display:grid;
 place-items:center;
-padding:8%;
+padding:12%;
 border:10px double var(--karamel);
 animation:naik .9s ease both;
-overflow:hidden;
-}
-
-.plate img{
-width:100%;
-height:100%;
-object-fit:cover;
-border-radius:50%;
 }
 
 .plate svg{width:100%}
@@ -491,128 +483,6 @@ grid-column:1/-1;
 
 /* =================================== */
 
-/* FORM & DAFTAR ULASAN LANGSUNG */
-.ringkasan-rating{
-display:inline-flex;
-align-items:center;
-gap:8px;
-background:var(--putih);
-padding:6px 14px;
-border-radius:99px;
-font-size:.92rem;
-font-weight:600;
-color:var(--cokelat);
-margin-top:8px;
-border:1px solid #e6d5bd;
-}
-
-.form-ulasan{
-background:var(--putih);
-padding:22px;
-border-radius:20px;
-border:1px solid #e6d5bd;
-margin-top:20px;
-display:grid;
-gap:14px;
-}
-
-.bintang-pilih-wrap{
-display:flex;
-flex-wrap:wrap;
-align-items:center;
-justify-content:space-between;
-gap:10px;
-}
-
-.bintang-pilih{
-display:inline-flex;
-gap:6px;
-}
-
-.bintang-btn{
-background:none;
-border:none;
-font-size:1.7rem;
-line-height:1;
-cursor:pointer;
-color:#d5c3a8;
-padding:2px;
-transition:transform .15s ease, color .15s ease;
-}
-
-.bintang-btn:hover,
-.bintang-btn.aktif{
-color:#d98b2b;
-transform:scale(1.12);
-}
-
-.label-bintang-skor{
-font-size:.9rem;
-font-weight:600;
-color:var(--susu);
-}
-
-.form-ulasan textarea{
-width:100%;
-min-height:84px;
-padding:12px 16px;
-border:1px solid #dcc8ac;
-border-radius:14px;
-background:#fdfaf5;
-color:var(--cokelat);
-font:inherit;
-font-size:.95rem;
-resize:vertical;
-}
-
-.form-ulasan textarea:focus{
-background:var(--putih);
-border-color:var(--karamel);
-outline:none;
-}
-
-.form-ulasan-bawah{
-display:flex;
-justify-content:space-between;
-align-items:center;
-gap:12px;
-flex-wrap:wrap;
-}
-
-.pesan-error-ulasan{
-color:#a82828;
-font-size:.88rem;
-font-weight:500;
-min-height:1.2em;
-}
-
-.btn-kirim-ulasan{
-background:var(--cokelat);
-color:var(--krim);
-border:none;
-padding:11px 22px;
-border-radius:40px;
-font:inherit;
-font-weight:600;
-font-size:.92rem;
-cursor:pointer;
-transition:transform .2s, background .2s;
-}
-
-.btn-kirim-ulasan:hover{
-background:var(--karamel);
-color:var(--cokelat);
-transform:translateY(-2px);
-}
-
-.skor-ulasan{
-color:#d98b2b;
-font-weight:600;
-font-size:.95rem;
-margin-bottom:8px;
-display:block;
-}
-
 .testi{
 display:grid;
 grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
@@ -754,9 +624,7 @@ Pesan lewat WhatsApp
 </div>
 </div>
 
-<div class="plate" id="heroArt">
-<img src="image_agent_tag_11500671168447747970" alt="Lukisan Mona Lisa di dalam bingkai bundar putih">
-</div>
+<div class="plate" id="heroArt"></div>
 
 </div>
 </div>
@@ -833,36 +701,29 @@ autocomplete="off"
 <div class="wrap">
 
 <h2>Kata pelanggan</h2>
-<p>Testimoni awal di bawah ini fiktif, dan Anda bisa langsung memberi bintang 1/5 serta komentar.</p>
-<div class="ringkasan-rating" id="ringkasanRating" aria-live="polite">★ 5.0 / 5 (3 ulasan)</div>
+<p>Testimoni di bawah ini fiktif, hanya sebagai contoh tampilan.</p>
 
-<form class="form-ulasan" id="formUlasan" novalidate>
-<div class="bintang-pilih-wrap">
-<div class="bintang-pilih" role="radiogroup" aria-label="Pilih bintang 1 sampai 5">
-<button type="button" class="bintang-btn aktif" data-nilai="1" aria-label="Bintang 1 dari 5">★</button>
-<button type="button" class="bintang-btn aktif" data-nilai="2" aria-label="Bintang 2 dari 5">★</button>
-<button type="button" class="bintang-btn aktif" data-nilai="3" aria-label="Bintang 3 dari 5">★</button>
-<button type="button" class="bintang-btn aktif" data-nilai="4" aria-label="Bintang 4 dari 5">★</button>
-<button type="button" class="bintang-btn aktif" data-nilai="5" aria-label="Bintang 5 dari 5">★</button>
+<div class="testi">
+
+<blockquote>
+<span class="tanda">Contoh testimoni</span>
+<p>“Bolu cokelatnya lembut dan tidak terlalu manis. Anak-anak langsung minta tambah.”</p>
+<footer>Rina (nama fiktif)</footer>
+</blockquote>
+
+<blockquote>
+<span class="tanda">Contoh testimoni</span>
+<p>“Lapis legitnya wangi rempah, cocok sekali untuk hantaran keluarga.”</p>
+<footer>Budi (nama fiktif)</footer>
+</blockquote>
+
+<blockquote>
+<span class="tanda">Contoh testimoni</span>
+<p>“Pesan cupcake untuk acara kantor, tampilannya cantik dan rapi.”</p>
+<footer>Sari (nama fiktif)</footer>
+</blockquote>
+
 </div>
-<span class="label-bintang-skor" id="labelBintangSkor">Rating: 5/5</span>
-</div>
-
-<textarea
-id="inputKomen"
-placeholder="Tulis komentar Anda di sini..."
-aria-label="Komentar ulasan"
-required
-></textarea>
-
-<div class="form-ulasan-bawah">
-<span class="pesan-error-ulasan" id="pesanErrorUlasan" aria-live="polite"></span>
-<button type="submit" class="btn-kirim-ulasan">Kirim ulasan</button>
-</div>
-</form>
-
-<div class="testi" id="daftarUlasan"></div>
-
 </div>
 </section>
 
@@ -1074,15 +935,9 @@ a.rel="noopener";
 
 const daftar=document.getElementById("daftar");
 
-function gantiKeIlustrasi(imgEl,jenis,warna,nama){
-const span=document.createElement("span");
-span.innerHTML=gambar(jenis,warna,nama);
-imgEl.replaceWith(span);
-}
-
 function tampilkanProduk(){
 
-daftar.innerHTML=PRODUK.map((p,idx)=>{
+daftar.innerHTML=PRODUK.map(p=>{
 
 const harga="Rp"+p.harga.toLocaleString("id-ID");
 
@@ -1095,7 +950,7 @@ ${p.badge ? `<span class="badge utama">${p.badge}</span>` : ""}
 <span class="badge kategori">${p.kategori}</span>
 </div>
 ${p.foto
-? `<img src="${p.foto}" alt="${p.nama}" loading="lazy" data-idx="${idx}" onerror="if(!this.dataset.gagal){this.dataset.gagal='1';gantiKeIlustrasi(this,PRODUK[${idx}].jenis,PRODUK[${idx}].warna,PRODUK[${idx}].nama)}">`
+? `<img src="${p.foto}" alt="${p.nama}" loading="lazy" onerror="this.onerror=null;this.replaceWith(Object.assign(document.createElement('span'),{innerHTML:${JSON.stringify(gambar(p.jenis,p.warna,p.nama))}}))">`
 : gambar(p.jenis,p.warna,p.nama)}
 </div>
 
@@ -1197,114 +1052,6 @@ btn.classList.add("aktif");
 kategoriAktif=btn.dataset.kategori;
 cariMenu();
 });
-
-// ===================================
-// ULASAN LANGSUNG (KOMEN + BINTANG 1/5)
-// ===================================
-
-const STORAGE_ULASAN="dapur_manis_ulasan_v1";
-const ulasanAwal=[
-{
-tanda:"Contoh testimoni",
-bintang:5,
-komen:"Bolu cokelatnya lembut dan tidak terlalu manis. Anak-anak langsung minta tambah.",
-penulis:"Rina (nama fiktif)"
-},
-{
-tanda:"Contoh testimoni",
-bintang:5,
-komen:"Lapis legitnya wangi rempah, cocok sekali untuk hantaran keluarga.",
-penulis:"Budi (nama fiktif)"
-},
-{
-tanda:"Contoh testimoni",
-bintang:5,
-komen:"Pesan cupcake untuk acara kantor, tampilannya cantik dan rapi.",
-penulis:"Sari (nama fiktif)"
-}
-];
-
-let daftarUlasanData=[];
-try{
-const tersimpan=JSON.parse(localStorage.getItem(STORAGE_ULASAN));
-daftarUlasanData=Array.isArray(tersimpan) && tersimpan.length ? tersimpan : [...ulasanAwal];
-}catch{
-daftarUlasanData=[...ulasanAwal];
-}
-
-let bintangDipilih=5;
-const tombolBintang=document.querySelectorAll(".bintang-btn");
-const labelBintangSkor=document.getElementById("labelBintangSkor");
-const formUlasan=document.getElementById("formUlasan");
-const inputKomen=document.getElementById("inputKomen");
-const pesanErrorUlasan=document.getElementById("pesanErrorUlasan");
-const daftarUlasanEl=document.getElementById("daftarUlasan");
-const ringkasanRatingEl=document.getElementById("ringkasanRating");
-
-function setBintang(nilai){
-bintangDipilih=Number(nilai);
-labelBintangSkor.textContent=`Rating: ${bintangDipilih}/5`;
-tombolBintang.forEach(btn=>{
-const skorBtn=Number(btn.dataset.nilai);
-btn.classList.toggle("aktif", skorBtn <= bintangDipilih);
-});
-}
-
-tombolBintang.forEach(btn=>{
-btn.addEventListener("click",()=>setBintang(btn.dataset.nilai));
-});
-
-function escapeHTML(teks){
-return String(teks)
-.replace(/&/g,"&amp;")
-.replace(/</g,"&lt;")
-.replace(/>/g,"&gt;")
-.replace(/"/g,"&quot;");
-}
-
-function renderUlasan(){
-daftarUlasanEl.innerHTML=daftarUlasanData.map(item=>{
-const skor=Number(item.bintang)||1;
-const bintangVisual="★".repeat(skor)+"☆".repeat(5-skor);
-return `
-<blockquote>
-<span class="tanda">${escapeHTML(item.tanda || "Ulasan pengunjung")}</span>
-<span class="skor-ulasan">${bintangVisual} ${skor}/5</span>
-<p>“${escapeHTML(item.komen)}”</p>
-<footer>${escapeHTML(item.penulis || "Pengunjung")}</footer>
-</blockquote>
-`;
-}).join("");
-
-const totalSkor=daftarUlasanData.reduce((acc,u)=>acc+(Number(u.bintang)||1),0);
-const rataRata=(totalSkor / daftarUlasanData.length).toFixed(1);
-ringkasanRatingEl.textContent=`★ ${rataRata} / 5 (${daftarUlasanData.length} ulasan)`;
-}
-
-formUlasan.addEventListener("submit",e=>{
-e.preventDefault();
-const komen=inputKomen.value.trim();
-if(!komen){
-pesanErrorUlasan.textContent="Silakan tulis komentar terlebih dahulu.";
-inputKomen.focus();
-return;
-}
-pesanErrorUlasan.textContent="";
-daftarUlasanData.unshift({
-tanda:"Ulasan baru",
-bintang:bintangDipilih,
-komen:komen,
-penulis:"Pengunjung"
-});
-try{
-localStorage.setItem(STORAGE_ULASAN, JSON.stringify(daftarUlasanData));
-}catch{}
-inputKomen.value="";
-setBintang(5);
-renderUlasan();
-});
-
-renderUlasan();
 
 // ===================================
 // MENU NAVIGASI MOBILE
